@@ -2,7 +2,7 @@
 
 A two-player party game about music taste. You and a friend swipe through the same 20 songs from a genre. Then you take turns: one player picks a song they liked and describes how it makes them feel, without naming it. The other player has 30 seconds to spot it among three songs, and a faster guess scores more points. At the end you see how well you read each other and how much your tastes overlap.
 
-**Play it:** <https://YOUR-SITE.netlify.app> <!-- TODO: replace with the live Netlify URL -->
+**Play it:** https://gmjam.satakanc.com/ <!-- TODO: replace with the live Netlify URL -->
 
 <p>
   <img src="docs/screenshots/2-lobby.jpg" width="160" alt="Lobby with room code" />
@@ -38,7 +38,7 @@ Browser (host) ──┐                         ┌── Netlify: static site 
 Browser (guest) ─┘    (broadcast channel)  └── Supabase: one read-only "keepalive" table, nothing else
 ```
 
-- **Netlify** hosts the static build (`npm run build` → `dist/`) and redeploys on every push to `main`. It needs two environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+- **Netlify** hosts the static build (`npm run build` → `dist/`) and redeploys on every push to `main`. It needs two environment variables: `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Optionally, `VITE_HOWTO_VIDEO_URL` sets the YouTube video in the home screen's "How to play" pop-up (any YouTube link; redeploy after changing it).
 - **Supabase Realtime** carries the live game. Each room is a broadcast channel named `gmj-<CODE>`. There are no accounts and no game data is stored.
 - **The host's browser runs the game.** It holds the full state, applies the guest's actions and broadcasts the result, plus a heartbeat every 3 s. This keeps the backend at zero code. The trade-off: if the host closes or refreshes the tab, the game ends.
 - **The publishable key is public by design.** It ships in the frontend bundle. The repo contains no secrets, and none are needed.
@@ -66,5 +66,4 @@ Browser (guest) ─┘    (broadcast channel)  └── Supabase: one read-only
 ## The challenge
 
 This was built and deployed in about one hour as a speed challenge, pairing with [Claude Code](https://claude.com/claude-code), from idea to a live multiplayer game on free tiers only.
-
-<!-- TODO: add the challenge video here -->
+https://www.youtube.com/watch?v=jGE7M4-kLkc&feature=youtu.be
